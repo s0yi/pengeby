@@ -10,50 +10,36 @@ Version: 1.0
 */
 
 #cookieDisclaimer {
-    padding: 8px 0;
+    box-sizing: border-box;
     background-color: #003755;
     width: 100%;
-    padding: 10px 0;
+    padding: 14px 18px;
     position: fixed;
     z-index: 3000;
-    padding-bottom: 5px;
-    padding-left: 12px;
-}
-
-#cookieDisclaimer .section.cookie-section {
-    padding-left: 0;
-    padding-right: 0;
-    margin: 0 auto;
-    position: relative;
-    max-width: 960px;
-}
-
-.section.section-article .section-inner {
-    padding: 0;
-    position: relative;
-}
-
-.medium-10 {
-    width: 83.33333%;
-}
-
-.medium-2 {
-    width: 16.66667%;
-}
-
-.column,
-.columns {
-    float: left;
-}
-
-p.cookieDisclaimerText {
+    bottom: 0;
+    left: 0;
     color: #ffffff;
-    font-size: 12px;
-    line-height: 12px;
+    font-size: 14px;
 }
 
-#cookieDisclaimer .cookieDisclaimerText a {
-    color: #009edd;
+#cookieDisclaimer p {
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+#cookieDisclaimer button {
+    margin-right: 8px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 3px;
+    color: #003755;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+#cookieDisclaimer button:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
 }
 
 #nameinput {

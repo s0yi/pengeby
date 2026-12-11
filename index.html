@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="wp-content/themes/pengeby2018/style.css">
     <link rel="stylesheet" href="wp-content/themes/pengeby2018/gamestyle.css">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="wp-content/themes/pengeby2018/js/jquery-3.3.1.min.js"></script>
     <script src="wp-content/themes/pengeby2018/js/cookies.js"></script>
 
     <script src="wp-content/themes/pengeby2018/js/vendor/modernizr-3.6.0.min.js"></script>
@@ -29,7 +29,7 @@
             "svgUrl": "https:\/\/s.w.org\/images\/core\/emoji\/11\/svg\/",
             "svgExt": ".svg",
             "source": {
-                "concatemoji": "http:\/\/www.moneyville.ie\/wp-includes\/js\/wp-emoji-release.min.js?ver=4.9.9"
+                "concatemoji": "wp-includes\/js\/wp-emoji-release.min.js"
             }
         };
         ! function(a, b, c) {
@@ -100,7 +100,12 @@
         var s_account = "dbgmoneyville";
         //]]>
     </script>
-    <script src="https://danskebank.dk/js/external/s_code.js" type="text/javascript"></script>
+    <div id="cookieDisclaimer" role="dialog" aria-labelledby="cookieDisclaimerTitle" aria-describedby="cookieDisclaimerText" style="display: none;">
+        <p id="cookieDisclaimerTitle"><strong>Gem din profil?</strong></p>
+        <p id="cookieDisclaimerText">Vælg om Pengeby må gemme din profil og dine fremskridt lokalt i denne browser. Data deles ikke med en server.</p>
+        <button type="button" onclick="acceptCookies();">Gem på denne enhed</button>
+        <button type="button" onclick="rejectCookies();">Spil uden at gemme</button>
+    </div>
     <!--[if lte IE 9]>
     <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
   <![endif]-->
@@ -118,14 +123,10 @@
         <div id="frontpage">
           <div id="maintenance">
             <div id="maintenance-close" onclick="closeMaintenance();">Luk X</div>
-    <b>Vi har opdateret Pengeby</b><br>
-    Det betyder, at brugerprofilerne er fjernet.<br>
-    <br>
-Fremover vil din profil ikke automatisk blive gemt i spillet, og du skal derfor oprette en ny profil, når du spiller Pengeby. <br>
-<br>
-Bemærk: Pengeby vil altid huske den sidst spillede profil, så hvis du altid spiller på samme device og ikke deler spillet med andre, vil Pengeby huske dig.<br>
-<br>
-Har du nogle spørgsmål, er du altid velkommen til at kontakte Pengebysupport@danskebank.dk<br>
+            <b>Velkommen til Pengeby</b><br>
+            Tidligere brugerprofiler er ikke længere tilgængelige. Du kan oprette en ny profil og vælge, om den skal gemmes lokalt i denne browser.<br>
+            <br>
+            Profiler gemmes kun på denne enhed og deles ikke med en server.
       </div>
             <div id="forside-content">
                 <img class="forside-bg" src="wp-content/themes/pengeby2018/img/forside.jpg" />
@@ -222,7 +223,6 @@ Har du nogle spørgsmål, er du altid velkommen til at kontakte Pengebysupport@d
         }
     </script>
     </section>
-    <script type='text/javascript' src='http://www.moneyville.ie/wp-includes/js/wp-embed.min.js?ver=4.9.9'></script>
     <script type="text/javascript">
 
       /*
@@ -254,16 +254,12 @@ Har du nogle spørgsmål, er du altid velkommen til at kontakte Pengebysupport@d
     </script>
 
     <script src="wp-content/themes/pengeby2018/js/modernizr-3.6.0.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
-    <script>
-        window.jQuery || document.write('<script src="js/jquery-3.3.1.min.js"><\/script>')
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/TweenMax.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.0.1/plugins/PixiPlugin.min.js"></script>
+    <script src="wp-content/themes/pengeby2018/js/TweenMax.min.js"></script>
+    <script src="wp-content/themes/pengeby2018/js/PixiPlugin.min.js"></script>
     <script src="wp-content/themes/pengeby2018/js/plugins.js"></script>
     <script src="wp-content/themes/pengeby2018/js/pixi.js"></script>
     <script src="wp-content/themes/pengeby2018/js/pixi-sound.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/pixi-filters@2.6.1/dist/pixi-filters.js"></script>
+    <script src="wp-content/themes/pengeby2018/js/pixi-filters.js"></script>
     <script src="wp-content/themes/pengeby2018/js/intro.js"></script>
     <script src="wp-content/themes/pengeby2018/js/game.js"></script>
 

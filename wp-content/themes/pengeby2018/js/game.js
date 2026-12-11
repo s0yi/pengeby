@@ -2929,11 +2929,12 @@ function backToUniverse() {
         gameSoundArray = new Array();
     }
 
+    stopAnimatedSprites(gameContainer);
+    cleanup();
+
     if (gameLoader) {
         gameLoader.reset();
     }
-
-    cleanup();
 
     stopMayorSpeak();
     mayor.visible = true;
@@ -6790,9 +6791,6 @@ function loadEgyptReseources(data) {
         .add("images/egypt/symbols_one.png")
         .add("images/egypt/symbols_two.png")
         .add("images/egypt/symbols_three.png")
-    if (isMobile || isIPad) {
-        gameLoader.add("images/egypt/egyptIntroMobileBG.png")
-    }
     gameLoader.load(initEgypt);
 }
 
@@ -6917,7 +6915,7 @@ function initEgypt(loader, resources) {
     cleanUpRemoveArray.push(gamePopup);
 
     if (isMobile || isIPad) {
-        var bg = createSprite("images/egypt/egyptIntroMobileBG.png", 0, 0, gameLoader);
+        var bg = createSprite("images/egypt/EgyptGameBG.png", 0, 0, gameLoader);
         gamePopup.addChild(bg);
         cleanUpArray.push(bg);
 
@@ -8357,11 +8355,12 @@ function backToTimemachine() {
         gameConfig.playingSound.stop();
     }
 
+    stopAnimatedSprites(gameContainer);
+    cleanup();
+
     if (gameLoader) {
         gameLoader.reset();
     }
-
-    cleanup();
 
     if (gameSoundArray && gameSoundArray.length > 0) {
         for (var i = 0; i < gameSoundArray.length; i++) {
@@ -12673,22 +12672,22 @@ function checkMonoAccess() {
             gamePopup.removeChild(gameConfig.wrongTitle);
         }
 
-        gameConfig.popupBG.gotoAndPlay(2);
-        gameConfig.popupBG.onFrameChange = function() {
+        var popupBG = gameConfig.popupBG;
+        var bg = gameConfig.bg;
+        popupBG.onFrameChange = function() {
             if (this.currentFrame == 52) {
                 this.gotoAndStop(52);
-                showMonopoly();
-                gameConfig.popupBG.onFrameChange = null;
+                this.onFrameChange = null;
                 $("#monoinput").hide();
                 $("#monoinput input").val("");
-                gameContainer.removeChild(gameConfig.bg);
-
+                if (bg.parent) {
+                    bg.parent.removeChild(bg);
+                }
+                showMonopoly();
             }
         }
 
-        gamePopup.removeChild(gameConfig.wrongNextBtn)
-        gamePopup.removeChild(gameConfig.wrongText)
-        gamePopup.removeChild(gameConfig.wrongTitle)
+        popupBG.gotoAndPlay(2);
 
         mayorSpeak("speak_b_monopolyAccess_rightCode", PIXI.Loader.shared)
     } else {
@@ -12744,6 +12743,7 @@ function showMonopoly() {
 
     gameSoundArray = new Array();
 
+    stopAnimatedSprites(gameContainer);
     gameContainer.removeChildren();
     if (gameLoader) {
         gameLoader.reset();
@@ -13983,27 +13983,8 @@ function doSaveMono() {
 function setupMonoBG() {
     gameConfig.monoBG.removeChildren();
 
-    if (gameConfig.userLocation == "country") {
-        if (gameConfig.currentMonth <= 2 || gameConfig.currentMonth == 12) {
-            var gameBG = PIXI.Sprite.from('images/monopoly/monoGameCountryWinter.png');
-        } else if (gameConfig.currentMonth >= 3 && gameConfig.currentMonth <= 5) {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCountrySpring.png');
-        } else if (gameConfig.currentMonth >= 6 && gameConfig.currentMonth <= 8) {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCountrySummer.png');
-        } else {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCountryFall.png');
-        }
-    } else {
-        if (gameConfig.currentMonth <= 2 || gameConfig.currentMonth == 12) {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCityWinter.png');
-        } else if (gameConfig.currentMonth >= 3 && gameConfig.currentMonth <= 5) {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCitySpring.png');
-        } else if (gameConfig.currentMonth >= 6 && gameConfig.currentMonth <= 8) {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCitySummer.png');
-        } else {
-            gameBG = PIXI.Sprite.from('images/monopoly/monoGameCityFall.png');
-        }
-    }
+    // The export only includes the winter city background, so reuse it instead of showing a blank scene.
+    var gameBG = PIXI.Sprite.from('images/monopoly/monoGameCityWinter.png');
 
     gameBG.x = -20;
     gameBG.y = -30;
@@ -14027,7 +14008,13 @@ function setupMonoBG() {
         houseNumber = "0" + houseNumber;
     }
 
-    var gameHouse = PIXI.Sprite.from('images/monopoly/monoGameHouse00' + houseNumber + '.png');
+    // Only house 25 is bundled; use that winter house for the missing house variants.
+    var housePath = 'images/monopoly/monoGameHouse00' + houseNumber + '.png';
+    if (houseNumber != 25) {
+        housePath = 'images/monopoly/monoGameHouse0025.png';
+    }
+
+    var gameHouse = PIXI.Sprite.from(housePath);
     gameHouse.x = 220;
     gameHouse.y = 130;
     gameConfig.monoBG.addChild(gameHouse);
@@ -14800,6 +14787,14 @@ function showSavings() {
     nextBtn.on('pointerup', backToCurrentMonth);
     gameConfig.eventContainer.addChild(nextBtn);
     cleanUpRemoveArray.push(nextBtn);
+
+    var closeBtn = createMC("exitbtn00", 2, 720, 190);
+    closeBtn.gotoAndStop(1);
+    closeBtn.interactive = true;
+    closeBtn.buttonMode = true;
+    closeBtn.on('pointerup', backToCurrentMonth);
+    gameConfig.eventContainer.addChild(closeBtn);
+    cleanUpRemoveArray.push(closeBtn);
 
 }
 
@@ -16297,6 +16292,7 @@ function cleanup() { //only for sprites
 
     for (var i = cleanUpArray.length - 1; i >= 0; i--) {
         //console.log(i);
+        stopAnimatedSprites(cleanUpArray[i]);
         cleanUpArray[i].destroy(true);
     }
 
@@ -16307,12 +16303,29 @@ function cleanup() { //only for sprites
         // console.log(cleanUpRemoveArray[i]);
         // console.log(cleanUpRemoveArray[i].texture);
 
+        stopAnimatedSprites(cleanUpRemoveArray[i]);
         if (cleanUpRemoveArray[i].texture == null) {} else {
             cleanUpRemoveArray[i].destroy();
         }
     }
 
     cleanUpRemoveArray = new Array();
+}
+
+function stopAnimatedSprites(displayObject) {
+    if (!displayObject) {
+        return;
+    }
+
+    if (displayObject instanceof PIXI.AnimatedSprite) {
+        displayObject.stop();
+    }
+
+    if (displayObject.children) {
+        for (var i = 0; i < displayObject.children.length; i++) {
+            stopAnimatedSprites(displayObject.children[i]);
+        }
+    }
 }
 
 function createSprite(textureName, xPos, yPos, loader) {
@@ -16499,11 +16512,7 @@ function playMayor() {
 
 //sitecatalyst
 function sendStatPoint(statString) {
-    if (allowCookies && doTrack) {
-        flashEventFunction(statString + "_" + language, '', '', '');
-    } else {
-        //console.log("no track "+statString);
-    }
+    // Analytics and remote tracking are intentionally disabled for the static client build.
 }
 
 

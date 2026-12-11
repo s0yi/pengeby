@@ -20,3 +20,9 @@ function rejectCookies() {
     setCookie("cookiesOn", "no", 365);
     jQuery("#cookieDisclaimer").hide();
 }
+
+jQuery(function() {
+    if (getCookie("cookiesOn") === null) {
+        jQuery("#cookieDisclaimer").show();
+    }
+});
